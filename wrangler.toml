@@ -1,0 +1,8 @@
+name = "spring-shadow-fb74"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "alam-png-db"
+database_id = "15c82288-6066-45b6-82e3-b23d9c8c4399"
