@@ -9,7 +9,10 @@ export default {
     try {
       if (pathname === "/" && request.method === "GET") {
         return new Response(HOME_HTML, {
-          headers: { "Content-Type": "text/html; charset=utf-8" },
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+          },
         });
       }
 
@@ -293,31 +296,41 @@ const HOME_HTML = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>عالم PNG — المنصة الرسمية</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b1220; color: #f8fafc; padding: 16px; }
-    .wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-    .official-bar { background: #0f1d33; border: 1px solid #2b4365; border-right: 4px solid #eab308; border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #cbd5e1; }
-    .official-bar strong { color: #f8fafc; }
-    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .badge { background: #132238; border: 1px solid #2b4365; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
-    .panel { background: #111b2e; border: 1px solid #223454; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .stack { display: flex; flex-direction: column; gap: 10px; }
-    input, select, button, a.btn { border-radius: 10px; border: 1px solid #334b73; padding: 11px 12px; font-size: 14px; text-decoration: none; text-align: center; }
-    input, select { background: #0b1322; color: #f8fafc; width: 100%; }
-    #passInput, #urlInput, #editUrl { direction: ltr; text-align: left; unicode-bidi: bidi-override; }
-    button, a.btn { background: #2563eb; color: #fff; border: 0; cursor: pointer; font-weight: 600; display: inline-block; }
-    button.secondary, a.btn.secondary { background: #1e293b; border: 1px solid #3b4f73; }
-    button.danger { background: #b91c1c; }
-    .msg { font-size: 14px; color: #fca5a5; min-height: 20px; }
-    .ok { color: #86efac; }
-    .filters { display: flex; flex-direction: column; gap: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .card { background: #111b2e; border: 1px solid #223454; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .card img { width: 100%; height: 155px; object-fit: contain; background: #0b1322; border-radius: 8px; }
-    .actions { display: flex; flex-direction: column; gap: 6px; }
-    .row-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .footer { text-align: center; font-size: 12px; color: #94a3b8; padding: 12px 0 4px; border-top: 1px solid #1e293b; }
-    .hidden { display: none !important; }
+    :root { color-scheme:dark; --bg:#090909; --gold:#d6ad55; --gold2:#f2d58a; --text:#f8f4e9; --muted:#b8ad98; --line:#49391d; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:18px; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(ellipse at top,#241b0e 0,#090909 48%); color:var(--text); }
+    .wrap { width:100%; max-width:1120px; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
+    .official-bar { background:linear-gradient(110deg,#21190d,#100e0a); border:1px solid var(--line); border-right:4px solid var(--gold); border-radius:14px; padding:13px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+    .official-bar strong { color:var(--gold2); }
+    .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
+    .brand-mark { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--gold); border-radius:12px; color:var(--gold2); background:linear-gradient(145deg,#342711,#100e0a); font-size:24px; }
+    h1 { margin:0; font-size:clamp(22px,4vw,30px); color:var(--gold2); }
+    .tagline { color:var(--muted); font-size:12px; margin-top:3px; }
+    .badge { background:#211a10; border:1px solid var(--line); color:var(--gold2); padding:7px 11px; border-radius:999px; font-size:12px; }
+    .panel { background:linear-gradient(145deg,#1a160f,#100f0c); border:1px solid var(--line); border-radius:15px; padding:15px; display:flex; flex-direction:column; gap:11px; box-shadow:0 8px 28px #0005; }
+    .stack { display:flex; flex-direction:column; gap:10px; }
+    input,select,button,a.btn { border-radius:10px; border:1px solid #574522; padding:12px 13px; font-size:14px; text-decoration:none; text-align:center; min-height:44px; }
+    input,select { background:#0d0c09; color:var(--text); width:100%; outline:none; }
+    input:focus,select:focus { border-color:var(--gold); box-shadow:0 0 0 2px #d6ad5520; }
+    #passInput,#urlInput,#editUrl { direction:ltr; text-align:left; unicode-bidi:plaintext; }
+    button,a.btn { background:linear-gradient(135deg,#c49a43,#8f6825); color:#171108; border:1px solid #e2c477; cursor:pointer; font-weight:750; display:inline-block; }
+    button.secondary,a.btn.secondary { background:#211b11; color:var(--gold2); border:1px solid var(--line); }
+    button.danger { background:#a83232; color:#fff; border-color:#c45b5b; }
+    .msg { font-size:14px; color:#fca5a5; min-height:20px; } .ok { color:#9ee6a8; }
+    .filters { display:grid; grid-template-columns:2fr 1fr; gap:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+    .card { min-width:0; background:linear-gradient(160deg,#1b1710,#100f0c); border:1px solid var(--line); border-radius:15px; padding:11px; display:flex; flex-direction:column; gap:9px; overflow:hidden; }
+    .image-wrap { width:100%; height:185px; display:grid; place-items:center; background:radial-gradient(circle,#282115,#0b0a08 72%); border:1px solid #302718; border-radius:10px; overflow:hidden; }
+    .card img { width:100%; height:100%; object-fit:contain; padding:8px; }
+    .card-title { font-weight:750; color:#f4dfad; line-height:1.5; overflow-wrap:anywhere; }
+    .card-category { font-size:12px; color:var(--muted); }
+    .actions { display:flex; flex-direction:column; gap:7px; margin-top:auto; }
+    .row-actions { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .footer { text-align:center; font-size:12px; color:#968a73; padding:15px 0 5px; border-top:1px solid #302718; line-height:1.8; }
+    .hidden { display:none !important; }
+    @media(max-width:620px) { body{padding:11px} .filters{grid-template-columns:1fr} .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} .card{padding:8px;gap:7px} .image-wrap{height:145px} .card-title{font-size:13px} .card-category{font-size:11px} .card .btn,.card button{padding:9px 6px;font-size:12px} .top>div:last-child{width:100%} .top>div:last-child button{flex:1} }
+    @media(max-width:360px) { .grid{grid-template-columns:1fr} .image-wrap{height:190px} }
   </style>
 </head>
 <body>
@@ -329,7 +342,8 @@ const HOME_HTML = `<!doctype html>
 
     <div class="top">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <h1 style="margin:0;font-size:22px;">عالم PNG</h1>
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div><h1>عالم PNG</h1><div class="tagline">مكتبة عالم PNG — عالم من الإبداع والتصاميم</div></div>
         <span id="dbBadge" class="badge">D1: جاري الفحص</span>
         <span id="roleBadge" class="badge">وضع الزائر</span>
       </div>
@@ -384,7 +398,7 @@ const HOME_HTML = `<!doctype html>
     <div id="emptyMsg" class="msg" style="color:#94a3b8;"></div>
 
     <div class="footer">
-      عالم PNG © 2026 — منصة رسمية ومعلنة بإدارة المصمم الصقر (بغداد) • جميع الملفات متاحة للتحميل المباشر.
+      عالم PNG — عالم من الإبداع والتصاميم • مكتبة مجانية للصور والموارد بصيغة PNG.
     </div>
   </div>
 
@@ -540,16 +554,18 @@ const HOME_HTML = `<!doctype html>
       countBadge.textContent = currentItems.length + " ملف";
 
       const currentCat = catSelect.value;
-      const cats = [...new Set(currentItems.map((i) => i.category).filter(Boolean))];
+      const allRes = await fetch("/api/items");
+      const allData = await allRes.json().catch(() => ({}));
+      const cats = [...new Set((allData.items || []).map((i) => i.category).filter(Boolean))];
       catSelect.innerHTML = '<option value="ALL">كل التصنيفات</option>' +
         cats.map((c) => \`<option value="\${escapeHtml(c)}">\${escapeHtml(c)}</option>\`).join("");
       if (cats.includes(currentCat)) catSelect.value = currentCat;
 
       grid.innerHTML = currentItems.map((item) => \`
         <div class="card">
-          <img src="\${escapeHtml(item.image_url)}" alt="\${escapeHtml(item.title)}" loading="lazy" />
-          <div style="font-weight:700;">\${escapeHtml(item.title)}</div>
-          <div style="font-size:12px;color:#94a3b8;">\${escapeHtml(item.category)}</div>
+          <div class="image-wrap"><img src="\${escapeHtml(item.image_url)}" alt="\${escapeHtml(item.title)}" loading="lazy" onerror="this.style.opacity='0.25'; this.alt='تعذر تحميل الصورة';" /></div>
+          <div class="card-title">\${escapeHtml(item.title)}</div>
+          <div class="card-category">التصنيف: \${escapeHtml(item.category)}</div>
           <div class="actions">
             <a class="btn secondary" href="/api/download/\${item.id}">تحميل PNG</a>
             \${isAdmin ? \`
